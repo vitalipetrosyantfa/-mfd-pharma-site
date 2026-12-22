@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФармаЛайн — медико-фармацевтический дистрибьютор | Поставки для аптек с 2017 года</title>
+  <meta name="description" content="ООО «ФармаЛайн» — надёжные оптовые поставки лекарств, медизделий, косметики, БАДов, гомеопатии и трав для аптечных сетей с 2017 года." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-light: #f4f8fb;
+      --bg-mint-soft: #e6f7f3;
+      --bg-blue-soft: #eaf1f8;
+
+      --primary-blue: #0a2647;
+      --primary-blue-hover: #143d6e;
+      --accent-mint: #0ea586;
+      --accent-mint-hover: #0b8a6f;
+
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-color: #dce5ef;
+      --error-color: #dc2626;
+      --error-bg: #fef2f2;
+
+      --shadow-sm: 0 2px 8px rgba(10, 38, 71, 0.05);
+      --shadow-md: 0 10px 28px rgba(10, 38, 71, 0.08);
+      --shadow-lg: 0 20px 45px rgba(10, 38, 71, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --container-width: 1220px;
+      --transition: 0.22s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-light {
+      background-color: var(--bg-light);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-mint);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--primary-blue);
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-blue-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-mint {
+      background-color: var(--accent-mint);
+      color: #ffffff;
+    }
+
+    .btn-mint:hover {
+      background-color: var(--accent-mint-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-blue-soft);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #164b8a 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      bottom: -2px;
+      right: -2px;
+      border: 2px solid #ffffff;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      letter-spacing: -0.01em;
+    }
+
+    .logo-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Навигация строго в одну строку */
+    .nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: clamp(16px, 2vw, 28px);
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--primary-blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .order-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-mint-soft);
+      color: var(--primary-blue);
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid #bce8dd;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .order-pill:hover {
+      background-color: #d6f3ec;
+    }
+
+    .order-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background-color: var(--accent-mint);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .burger-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      cursor: pointer;
+      color: var(--primary-blue);
+      flex-shrink: 0;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+    }
+
+    .mobile-menu .nav-link {
+      padding: 10px 0;
+      font-size: 1rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 72px 0 84px;
+      background: radial-gradient(circle at 92% 12%, #e6f7f3 0%, rgba(230, 247, 243, 0) 45%),
+                  linear-gradient(180deg, #f8fbfe 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-mint-soft);
+      color: #09735d;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid #c5ece3;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      color: var(--accent-mint);
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 590px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .trust-item svg {
+      color: var(--accent-mint);
+      flex-shrink: 0;
+    }
+
+    /* Hero Right Card */
+    .hero-panel {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 10px;
+    }
+
+    .hero-panel-title {
+      font-weight: 700;
+      color: var(--primary-blue);
+      font-size: 1rem;
+    }
+
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #09735d;
+      background: var(--bg-mint-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-box {
+      background: var(--bg-light);
+      border: 1px solid #e6eef6;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .kpi-val {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-val span {
+      color: var(--accent-mint);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .hero-panel-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-blue-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.84rem;
+      color: var(--primary-blue);
+    }
+
+    .hero-panel-note svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .category-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      border-color: var(--accent-mint);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background-color: var(--bg-mint-soft);
+      color: var(--accent-mint);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      transition: all var(--transition);
+    }
+
+    .category-card:hover .category-icon {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    .category-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .category-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .category-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-mint);
+    }
+
+    /* Interactive Catalog */
+    .catalog-controls {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .catalog-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 480px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      color: var(--text-main);
+      transition: border-color var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-mint);
+    }
+
+    .catalog-summary-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-highlight {
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-light);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    /* Table */
+    .table-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .catalog-table thead th {
+      background: var(--bg-light);
+      color: var(--primary-blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .catalog-table tbody td {
+      padding: 16px 18px;
+      border-bottom: 1px solid #eef3f8;
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    .catalog-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .catalog-table tbody tr:hover {
+      background-color: #fafcfe;
+    }
+
+    .sku-code {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: monospace;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .product-name {
+      font-weight: 700;
+      color: var(--primary-blue);
+      display: block;
+    }
+
+    .product-maker {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-blue-soft);
+      color: var(--primary-blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .price-val {
+      font-weight: 700;
+      color: var(--primary-blue);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .min-batch {
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .add-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--accent-mint);
+      background: #ffffff;
+      color: var(--accent-mint);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      min-width: 162px;
+      white-space: nowrap;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-mint);
+      color: #ffffff;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--accent-mint);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      min-width: 162px;
+      justify-content: space-between;
+      background: var(--bg-mint-soft);
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--primary-blue);
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .qty-btn:hover {
+      background: #cbeee5;
+    }
+
+    .qty-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    .empty-catalog {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Logistics & Advantages */
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .adv-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .adv-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--bg-blue-soft);
+      color: var(--primary-blue);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .adv-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .adv-desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .compliance-banner {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #143f75 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .compliance-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .compliance-info p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .compliance-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .compliance-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Documents & Request Form */
+    .request-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 18px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-item svg {
+      color: var(--accent-mint);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary-blue);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .docs-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .docs-box-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .docs-list {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .docs-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+    }
+
+    .docs-list svg {
+      color: var(--accent-mint);
+      flex-shrink: 0;
+    }
+
+    /* Form */
+    .form-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-card-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 6px;
+    }
+
+    .form-card-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .selected-order-preview {
+      background: var(--bg-mint-soft);
+      border: 1px solid #bce8dd;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.86rem;
+    }
+
+    .selected-order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 6px;
+    }
+
+    .clear-order-btn {
+      background: none;
+      border: none;
+      color: var(--error-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .selected-items-list {
+      color: var(--text-secondary);
+      max-height: 115px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin-bottom: 7px;
+    }
+
+    .form-label span {
+      color: var(--error-color);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-mint);
+      box-shadow: 0 0 0 3px rgba(14, 165, 134, 0.12);
+    }
+
+    .form-input.is-invalid {
+      border-color: var(--error-color);
+      background-color: var(--error-bg);
+    }
+
+    .error-text {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--error-color);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .form-group.has-error .error-text {
+      display: block;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-group input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-mint);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .form-success {
+      display: none;
+      background: var(--bg-mint-soft);
+      border: 1.5px solid var(--accent-mint);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      text-align: center;
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+
+    .form-success h4 {
+      font-size: 1.15rem;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary-blue);
+      color: #cbd5e1;
+      padding: 40px 0 28px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      white-space: nowrap;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .request-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 940px) {
+      .nav, .header-cta-desktop {
+        display: none;
+      }
+
+      .burger-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 56px 0;
+      }
+
+      .categories-grid,
+      .advantages-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-desc {
+        display: none;
+      }
+
+      /* Responsive Table -> Cards */
+      .catalog-table thead {
+        display: none;
+      }
+
+      .catalog-table,
+      .catalog-table tbody,
+      .catalog-table tr,
+      .catalog-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .catalog-table tbody tr {
+        padding: 16px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .catalog-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 0;
+        border: none;
+        text-align: right;
+      }
+
+      .catalog-table tbody td:first-child {
+        display: block;
+        text-align: left;
+        padding-bottom: 10px;
+      }
+
+      .catalog-table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        text-align: left;
+      }
+
+      .catalog-table tbody td:first-child::before,
+      .catalog-table tbody td:last-child::before {
+        display: none;
+      }
+
+      .catalog-table tbody td:last-child {
+        padding-top: 12px;
+        justify-content: flex-start;
+      }
+
+      .add-btn, .qty-control {
+        width: 100%;
+      }
+
+      .form-card, .info-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Шапка сайта -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="ФармаЛайн — на главную">
+        <div class="logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <path d="M12 8v8"/>
+            <path d="M8 12h8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">ФармаЛайн</span>
+          <span class="logo-desc">Фармдистрибьютор для аптек</span>
+        </div>
+      </a>
+
+      <!-- Однословные пункты меню строго в одну строку -->
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog" class="nav-link">Каталог</a>
+        <a href="#categories" class="nav-link">Категории</a>
+        <a href="#logistics" class="nav-link">Логистика</a>
+        <a href="#request" class="nav-link">Заявка</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#request" class="order-pill" title="Перейти к выбранным позициям в заявке">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+          </svg>
+          <span>Позиций</span>
+          <span class="order-badge" id="headerOrderCount">0</span>
+        </a>
+
+        <a href="#request" class="btn btn-primary btn-sm header-cta-desktop">Прайс-лист</a>
+
+        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#catalog" class="nav-link mobile-link">Каталог</a>
+      <a href="#categories" class="nav-link mobile-link">Категории</a>
+      <a href="#logistics" class="nav-link mobile-link">Логистика</a>
+      <a href="#request" class="nav-link mobile-link">Заявка</a>
+      <a href="#contacts" class="nav-link mobile-link">Контакты</a>
+      <a href="#request" class="btn btn-primary mobile-link">Запросить прайс-лист</a>
+    </div>
+  </header>
+
+  <!-- Первый экран (Hero) -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Надёжные поставки для аптечных сетей с 2017 года
+        </div>
+
+        <h1 class="hero-title">
+          <span>ФармаЛайн</span> — системный фармдистрибьютор для аптек
+        </h1>
+
+        <p class="hero-subtitle">
+          ООО «ФармаЛайн» обеспечивает аптечные сети, независимые аптеки и медицинские клиники сертифицированными препаратами, медизделиями и лечебной косметикой по прямым контрактам с производителями.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Смотреть каталог
+          </a>
+          <a href="#request" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Запросить прайс-лист
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            100% маркировка «Честный ЗНАК»
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Стандарты качества GDP
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Отсрочка платежа и ЭДО
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-top">
+          <span class="hero-panel-title">Операционные показатели</span>
+          <span class="status-live"><span class="status-dot"></span> Склад работает</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-val">с <span>2017</span> г.</div>
+            <div class="kpi-label">Стабильные B2B-поставки для аптечного бизнеса</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">5 800<span>+</span></div>
+            <div class="kpi-label">Позиций ассортимента в наличии на складе</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">от <span>24</span> ч</div>
+            <div class="kpi-label">Доставка до дверей каждой аптеки сети</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val"><span>99,5</span>%</div>
+            <div class="kpi-label">Полнота отгрузки заявок без дефектуры</div>
+          </div>
+        </div>
+
+        <div class="hero-panel-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+          </svg>
+          <div>
+            <strong>Непрерывная холодовая цепь (+2…+8 °C и +15…+25 °C)</strong> контролируется поверенными термодатчиками на складе и в рефрижераторах.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Что мы поставляем -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Ассортимент</div>
+        <h2 class="section-title">Что мы поставляем</h2>
+        <p class="section-subtitle">
+          Шесть ключевых направлений для полноценного формирования товарной матрицы аптеки. Выберите категорию, чтобы сразу перейти к её позициям в прайс-листе.
+        </p>
+      </div>
+
+      <div class="categories-grid">
+        <div class="category-card" data-filter-target="Лекарства">
+          <div class="category-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+              <path d="m8.5 8.5 7 7"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Лекарства</h3>
+          <p class="category-desc">Рецептурные и безрецептурные препараты, позиции перечня ЖНВЛП и термолабильные средства с полным пакетом сертификатов.</p>
+          <span class="category-link">Перейти в каталог →</span>
+        </div>
+
+        <div class="category-card" data-filter-target="Медизделия">
+          <div class="category-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+              <circle cx="20" cy="10" r="2"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Медизделия</h3>
+          <p class="category-desc">Тонометры, ингаляторы, глюкометры, тест-системы, перевязочные и расходные материалы с действующими РУ.</p>
+          <span class="category-link">Перейти в каталог →</span>
+        </div>
+
+        <div class="category-card" data-filter-target="Косметика">
+          <div class="category-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/>
+              <path d="M10 3v3l-3.5 5.2A3 3 0 0 0 6 12.8V19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6.2a3 3 0 0 0-.5-1.6L14 6V3"/>
+              <path d="M6 14h12"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Косметика</h3>
+          <p class="category-desc">Аптечная дерматокосметика ведущих брендов для ухода за чувствительной и проблемной кожей, средства гигиены.</p>
+          <span class="category-link">Перейти в каталог →</span>
+        </div>
+
+        <div class="category-card" data-filter-target="БАДы">
+          <div class="category-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="12" height="14" rx="2"/>
+              <path d="M8 3h8v4H8z"/>
+              <path d="M12 11v6"/>
+              <path d="M9 14h6"/>
+            </svg>
+          </div>
+          <h3 class="category-title">БАДы</h3>
+          <p class="category-desc">Витамины, минеральные комплексы, омега-3, пробиотики и нутрицевтики с подтверждёнными свидетельствами СГР.</p>
+          <span class="category-link">Перейти в каталог →</span>
+        </div>
+
+        <div class="category-card" data-filter-target="Гомеопатия">
+          <div class="category-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Гомеопатия</h3>
+          <p class="category-desc">Востребованные гомеопатические комплексы, гранулы, капли и мази от проверенных европейских и отечественных производителей.</p>
+          <span class="category-link">Перейти в каталог →</span>
+        </div>
+
+        <div class="category-card" data-filter-target="Травы">
+          <div class="category-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Травы</h3>
+          <p class="category-desc">Лекарственное растительное сырьё в фильтр-пакетах и пачках, фитосборы и целебные травяные чаи с входным контролем качества.</p>
+          <span class="category-link">Перейти в каталог →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Интерактивный мини-каталог (прайс-лист) -->
+  <section class="section section-light" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Прайс-лист</div>
+        <h2 class="section-title">Интерактивный мини-каталог</h2>
+        <p class="section-subtitle">
+          Воспользуйтесь поиском или фильтром по категориям. Нажмите «Добавить в заявку», чтобы сформировать предварительный заказ и передать его в отдел продаж.
+        </p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="catalog-top-bar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="catalogSearch" class="search-input" placeholder="Поиск по названию, производителю или артикулу..." aria-label="Поиск по каталогу" />
+          </div>
+
+          <div class="catalog-summary-bar" aria-live="polite">
+            <span>Позиций в списке: <span class="summary-highlight" id="foundCount">0</span></span>
+            <span>|</span>
+            <span>В заявке: <span class="summary-highlight" id="catalogOrderCount">0 поз.</span></span>
+            <a href="#request" class="btn btn-mint btn-sm" id="goToOrderBtn" style="display: none;">Оформить заявку</a>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Фильтр по категориям">
+          <button type="button" class="filter-pill is-active" data-category="Все">Все категории</button>
+          <button type="button" class="filter-pill" data-category="Лекарства">Лекарства</button>
+          <button type="button" class="filter-pill" data-category="Медизделия">Медизделия</button>
+          <button type="button" class="filter-pill" data-category="Косметика">Косметика</button>
+          <button type="button" class="filter-pill" data-category="БАДы">БАДы</button>
+          <button type="button" class="filter-pill" data-category="Гомеопатия">Гомеопатия</button>
+          <button type="button" class="filter-pill" data-category="Травы">Травы</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="catalog-table">
+          <thead>
+            <tr>
+              <th>Наименование / Производитель</th>
+              <th>Категория</th>
+              <th>Мин. партия</th>
+              <th>Оптовая цена</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody">
+            <!-- Заполняется через JS -->
+          </tbody>
+        </table>
+        <div class="empty-catalog" id="emptyCatalog" style="display: none;">
+          По заданному запросу позиции не найдены. Попробуйте изменить поисковую фразу или выберите другую категорию.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Преимущества и логистика -->
+  <section class="section" id="logistics">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Инфраструктура</div>
+        <h2 class="section-title">Преимущества и логистика</h2>
+        <p class="section-subtitle">
+          Технологичный складской комплекс и собственный транспорт «ФармаЛайн» гарантируют сохранность препаратов и точное соблюдение графиков поставок.
+        </p>
+      </div>
+
+      <div class="advantages-grid">
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/>
+              <path d="M5 21V7l7-4 7 4v14"/>
+              <path d="M9 21v-6h6v6"/>
+            </svg>
+          </div>
+          <h3 class="adv-title">Современный склад</h3>
+          <p class="adv-desc">Лицензированный комплекс класса «А» с автоматическим климат-контролем, холодильными камерами и адресной системой сборки заказов.</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h3 class="adv-title">Собственный автопарк</h3>
+          <p class="adv-desc">Изотермические фургоны с рефрижераторными установками, онлайн-мониторингом маршрутов и сертифицированными терморегистраторами.</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="m9 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="adv-title">Электронный документооборот (ЭДО)</h3>
+          <p class="adv-desc">Мгновенный обмен УПД через Диадок и СБИС, а также автоматическая сверка кодов маркировки в системе МДЛП «Честный ЗНАК».</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="adv-title">Отсрочка платежа</h3>
+          <p class="adv-desc">Комфортные финансовые условия для аптечных сетей и постоянных клиентов: предоставление товарного кредита до 45 календарных дней.</p>
+        </div>
+      </div>
+
+      <div class="compliance-banner">
+        <div class="compliance-info">
+          <h3>Полная юридическая прозрачность каждой партии</h3>
+          <p>Каждая поставка сопровождается УПД, протоколами согласования цен ЖНВЛП, декларациями соответствия и паспортами качества.</p>
+        </div>
+        <div class="compliance-tags">
+          <span class="compliance-tag">Лицензия ФС-99-02</span>
+          <span class="compliance-tag">Стандарт GDP</span>
+          <span class="compliance-tag">Интеграция МДЛП</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Документы и форма заявки для аптек -->
+  <section class="section section-light" id="contacts">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Сотрудничество</div>
+        <h2 class="section-title">Документы и заявка для аптек</h2>
+        <p class="section-subtitle">
+          Выгрузите актуальный оптовый прайс-лист или заполните форму заявки — специалист ООО «ФармаЛайн» свяжется с вами для согласования условий поставки.
+        </p>
+      </div>
+
+      <div class="request-grid">
+        <!-- Левая колонка: Контакты и документы -->
+        <div class="info-card">
+          <h3 class="info-card-title">Контакты ООО «ФармаЛайн»</h3>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div>
+                <strong>Отдел оптовых продаж</strong>
+                <a href="tel:+74952804590">+7 (495) 280-45-90</a> (Пн–Пт: 08:30–19:00)
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <div>
+                <strong>Электронная почта</strong>
+                <a href="mailto:zakaz@pharmaline-b2b.ru">zakaz@pharmaline-b2b.ru</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <strong>Логистический центр</strong>
+                г. Москва, Варшавское шоссе, д. 125, стр. 3 (Терминал «ФармаЛайн»)
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-box">
+            <h4 class="docs-box-title">Документы и прайс-лист</h4>
+            <ul class="docs-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                Лицензия на фармацевтическую деятельность
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                Типовой договор поставки для аптечных сетей
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                Карточка реквизитов ООО «ФармаЛайн» (ЭДО)
+              </li>
+            </ul>
+
+            <button type="button" id="downloadPriceBtn" class="btn btn-mint" style="width: 100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Скачать прайс-лист (CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Форма заявки -->
+        <div class="form-card" id="request">
+          <form id="pharmacyForm" novalidate>
+            <h3 class="form-card-title">Заявка для аптек и аптечных сетей</h3>
+            <p class="form-card-subtitle">Оставьте контакты — мы направим полный прайс-лист с вашими скидками и подготовим договор.</p>
+
+            <!-- Выбранные позиции из каталога -->
+            <div class="selected-order-preview" id="selectedOrderBox" style="display: none;">
+              <div class="selected-order-header">
+                <span>Выбранные позиции из каталога (<span id="formOrderCount">0</span>):</span>
+                <button type="button" class="clear-order-btn" id="clearOrderBtn">Очистить</button>
+              </div>
+              <div class="selected-items-list" id="selectedItemsList"></div>
+            </div>
+
+            <div class="form-group" id="groupPharmacy">
+              <label for="pharmacyName" class="form-label">Название аптеки / сети <span>*</span></label>
+              <input type="text" id="pharmacyName" name="pharmacyName" class="form-input" placeholder="Например: ООО «Аптека Здоровье»" required />
+              <div class="error-text">Укажите название аптеки или аптечной сети (не менее 2 символов).</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="groupPhone">
+                <label for="phone" class="form-label">Телефон <span>*</span></label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="+7 (999) 123-45-67" required />
+                <div class="error-text">Введите корректный номер телефона (от 10 цифр).</div>
+              </div>
+
+              <div class="form-group" id="groupEmail">
+                <label for="email" class="form-label">Email <span>*</span></label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="zakupki@apteka.ru" required />
+                <div class="error-text">Введите корректный адрес электронной почты.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="comment" class="form-label">Комментарий (необязательно)</label>
+              <textarea id="comment" name="comment" class="form-input" rows="3" placeholder="Укажите город доставки, количество аптек или желаемые условия отсрочки..."></textarea>
+            </div>
+
+            <div class="form-group" id="groupConsent">
+              <label class="checkbox-group">
+                <input type="checkbox" id="consent" name="consent" required />
+                <span>Я согласен на обработку персональных данных и получение коммерческих предложений ООО «ФармаЛайн» согласно 152-ФЗ.</span>
+              </label>
+              <div class="error-text">Необходимо отметить согласие на обработку данных.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 24px;">
+              Отправить заявку
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess" aria-live="polite">
+            <div class="success-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h4>Заявка успешно отправлена!</h4>
+            <p id="successDetails">
+              Благодарим за обращение в ООО «ФармаЛайн». Наш менеджер свяжется с вами в ближайшее рабочее время.
+            </p>
+            <button type="button" class="btn btn-outline btn-sm" id="resetFormBtn">Отправить новую заявку</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">ООО «ФармаЛайн» — медико-фармацевтический дистрибьютор</div>
+          <div>Надёжные оптовые поставки для аптечных сетей с 2017 года.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#catalog">Каталог</a>
+          <a href="#categories">Категории</a>
+          <a href="#logistics">Логистика</a>
+          <a href="#request">Заявка</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2017–2026 ООО «ФармаЛайн». Все права защищены.</span>
+        <span>Предложение носит информационный характер и предназначено для юридических лиц (B2B).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Каталог товаров для аптек
+      const catalogItems = [
+        {
+          id: 'FL-101',
+          name: 'Амоксиклав таб. п/о 875 мг + 125 мг №14',
+          maker: 'Lek d.d. (Словения)',
+          category: 'Лекарства',
+          minBatch: 'от 10 уп.',
+          price: 415
+        },
+        {
+          id: 'FL-102',
+          name: 'Нурофен Экспресс капс. 200 мг №20',
+          maker: 'Reckitt Benckiser (Великобритания)',
+          category: 'Лекарства',
+          minBatch: 'от 12 уп.',
+          price: 268
+        },
+        {
+          id: 'FL-103',
+          name: 'Кардиомагнил таб. п/о 75 мг №100',
+          maker: 'Takeda (Россия/Германия)',
+          category: 'Лекарства',
+          minBatch: 'от 15 уп.',
+          price: 330
+        },
+        {
+          id: 'FL-201',
+          name: 'Тонометр автоматический Omron M2 Basic с адаптером',
+          maker: 'OMRON Healthcare (Япония)',
+          category: 'Медизделия',
+          minBatch: 'от 3 шт.',
+          price: 2850
+        },
+        {
+          id: 'FL-202',
+          name: 'Шприц одноразовый 5 мл 3-комп. с иглой 22G №100',
+          maker: 'SFM Hospital Products (Германия)',
+          category: 'Медизделия',
+          minBatch: 'от 2 кор.',
+          price: 630
+        },
+        {
+          id: 'FL-203',
+          name: 'Тест-полоски Акку-Чек Актив №50',
+          maker: 'Roche Diabetes Care (Германия)',
+          category: 'Медизделия',
+          minBatch: 'от 5 уп.',
+          price: 960
+        },
+        {
+          id: 'FL-301',
+          name: 'La Roche-Posay Lipikar Baume AP+M бальзам 400 мл',
+          maker: 'L’Oréal Active Cosmetics (Франция)',
+          category: 'Косметика',
+          minBatch: 'от 4 шт.',
+          price: 1610
+        },
+        {
+          id: 'FL-302',
+          name: 'Bioderma Sensibio H2O мицеллярная вода 500 мл',
+          maker: 'NAOS (Франция)',
+          category: 'Косметика',
+          minBatch: 'от 6 шт.',
+          price: 1280
+        },
+        {
+          id: 'FL-303',
+          name: 'CeraVe Увлажняющий крем для сухой кожи 340 г',
+          maker: 'CeraVe (Франция)',
+          category: 'Косметика',
+          minBatch: 'от 6 шт.',
+          price: 1120
+        },
+        {
+          id: 'FL-401',
+          name: 'Солгар Омега-3 950 мг ЭПК и ДГК капс. №50',
+          maker: 'Solgar Inc. (США)',
+          category: 'БАДы',
+          minBatch: 'от 4 уп.',
+          price: 1760
+        },
+        {
+          id: 'FL-402',
+          name: 'Детримакс Витамин D3 2000 МЕ таб. №60',
+          maker: 'Curtis Health Caps (Польша)',
+          category: 'БАДы',
+          minBatch: 'от 10 уп.',
+          price: 490
+        },
+        {
+          id: 'FL-403',
+          name: 'Максилак синбиотик капс. №10',
+          maker: 'Genexo Sp. z o.o. (Польша)',
+          category: 'БАДы',
+          minBatch: 'от 10 уп.',
+          price: 525
+        },
+        {
+          id: 'FL-501',
+          name: 'Оциллококцинум гранулы гомеопатические №12',
+          maker: 'Boiron (Франция)',
+          category: 'Гомеопатия',
+          minBatch: 'от 8 уп.',
+          price: 780
+        },
+        {
+          id: 'FL-502',
+          name: 'Траумель С мазь гомеопатическая 50 г',
+          maker: 'Biologische Heilmittel Heel (Германия)',
+          category: 'Гомеопатия',
+          minBatch: 'от 6 шт.',
+          price: 685
+        },
+        {
+          id: 'FL-601',
+          name: 'Ромашки цветки фильтр-пакеты 1,5 г №20',
+          maker: 'Красногорсклексредства (Россия)',
+          category: 'Травы',
+          minBatch: 'от 20 уп.',
+          price: 72
+        },
+        {
+          id: 'FL-602',
+          name: 'Грудной сбор №4 фильтр-пакеты 2 г №20',
+          maker: 'Красногорсклексредства (Россия)',
+          category: 'Травы',
+          minBatch: 'от 20 уп.',
+          price: 90
+        }
+      ];
+
+      let activeCategory = 'Все';
+      let searchQuery = '';
+      const orderMap = new Map();
+
+      const catalogTableBody = document.getElementById('catalogTableBody');
+      const emptyCatalog = document.getElementById('emptyCatalog');
+      const catalogSearch = document.getElementById('catalogSearch');
+      const categoryFilters = document.getElementById('categoryFilters');
+      const foundCount = document.getElementById('foundCount');
+      const catalogOrderCount = document.getElementById('catalogOrderCount');
+      const headerOrderCount = document.getElementById('headerOrderCount');
+      const goToOrderBtn = document.getElementById('goToOrderBtn');
+
+      const selectedOrderBox = document.getElementById('selectedOrderBox');
+      const formOrderCount = document.getElementById('formOrderCount');
+      const selectedItemsList = document.getElementById('selectedItemsList');
+      const clearOrderBtn = document.getElementById('clearOrderBtn');
+
+      function formatPrice(val) {
+        return new Intl.NumberFormat('ru-RU').format(val) + ' ₽';
+      }
+
+      function renderCatalog() {
+        const query = searchQuery.trim().toLowerCase();
+
+        const filtered = catalogItems.filter((item) => {
+          const matchesCategory = activeCategory === 'Все' || item.category === activeCategory;
+          const matchesQuery =
+            !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.maker.toLowerCase().includes(query) ||
+            item.id.toLowerCase().includes(query);
+          return matchesCategory && matchesQuery;
+        });
+
+        foundCount.textContent = filtered.length;
+
+        if (filtered.length === 0) {
+          catalogTableBody.innerHTML = '';
+          emptyCatalog.style.display = 'block';
+          return;
+        }
+
+        emptyCatalog.style.display = 'none';
+
+        catalogTableBody.innerHTML = filtered
+          .map((item) => {
+            const inOrder = orderMap.get(item.id);
+            const actionHtml = inOrder
+              ? `<div class="qty-control" data-id="${item.id}">
+                   <button type="button" class="qty-btn qty-dec" aria-label="Уменьшить">−</button>
+                   <span class="qty-text">В заявке: ${inOrder.qty}</span>
+                   <button type="button" class="qty-btn qty-inc" aria-label="Увеличить">+</button>
+                 </div>`
+              : `<button type="button" class="add-btn" data-id="${item.id}">
+                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                     <line x1="12" y1="5" x2="12" y2="19"></line>
+                     <line x1="5" y1="12" x2="19" y2="12"></line>
+                   </svg>
+                   Добавить в заявку
+                 </button>`;
+
+            return `
+              <tr>
+                <td>
+                  <span class="sku-code">Арт. ${item.id}</span>
+                  <span class="product-name">${item.name}</span>
+                  <span class="product-maker">${item.maker}</span>
+                </td>
+                <td data-label="Категория"><span class="cat-tag">${item.category}</span></td>
+                <td data-label="Мин. партия"><span class="min-batch">${item.minBatch}</span></td>
+                <td data-label="Оптовая цена"><span class="price-val">${formatPrice(item.price)}</span></td>
+                <td>${actionHtml}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      function updateOrderUI() {
+        const totalPositions = orderMap.size;
+        headerOrderCount.textContent = totalPositions;
+        catalogOrderCount.textContent = totalPositions + ' поз.';
+        goToOrderBtn.style.display = totalPositions > 0 ? 'inline-flex' : 'none';
+
+        if (totalPositions > 0) {
+          selectedOrderBox.style.display = 'block';
+          formOrderCount.textContent = totalPositions;
+          const lines = [];
+          orderMap.forEach(({ item, qty }) => {
+            lines.push(`• ${item.name} (${item.minBatch}) — <strong>${qty} парт.</strong>`);
+          });
+          selectedItemsList.innerHTML = lines.join('<br>');
+        } else {
+          selectedOrderBox.style.display = 'none';
+          selectedItemsList.innerHTML = '';
+        }
+      }
+
+      catalogTableBody.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('.add-btn');
+        if (addBtn) {
+          const id = addBtn.dataset.id;
+          const item = catalogItems.find((x) => x.id === id);
+          if (item) {
+            orderMap.set(id, { item, qty: 1 });
+            updateOrderUI();
+            renderCatalog();
+          }
+          return;
+        }
+
+        const incBtn = e.target.closest('.qty-inc');
+        const decBtn = e.target.closest('.qty-dec');
+        if (incBtn || decBtn) {
+          const control = e.target.closest('.qty-control');
+          const id = control.dataset.id;
+          const entry = orderMap.get(id);
+          if (!entry) return;
+
+          if (incBtn) {
+            entry.qty += 1;
+          } else {
+            entry.qty -= 1;
+            if (entry.qty <= 0) {
+              orderMap.delete(id);
+            }
+          }
+          updateOrderUI();
+          renderCatalog();
+        }
+      });
+
+      catalogSearch.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      function setActiveCategory(categoryName) {
+        activeCategory = categoryName;
+        const buttons = categoryFilters.querySelectorAll('.filter-pill');
+        buttons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.category === categoryName);
+        });
+        renderCatalog();
+      }
+
+      categoryFilters.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        setActiveCategory(pill.dataset.category);
+      });
+
+      document.querySelectorAll('.category-card[data-filter-target]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const target = card.dataset.filterTarget;
+          setActiveCategory(target);
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      clearOrderBtn.addEventListener('click', () => {
+        orderMap.clear();
+        updateOrderUI();
+        renderCatalog();
+      });
+
+      // Скачивание прайс-листа в CSV (UTF-8 BOM для Excel)
+      document.getElementById('downloadPriceBtn').addEventListener('click', () => {
+        const headers = ['Артикул', 'Наименование', 'Производитель', 'Категория', 'Минимальная партия', 'Оптовая цена (руб.)'];
+        const rows = catalogItems.map((item) => [
+          item.id,
+          `"${item.name.replace(/"/g, '""')}"`,
+          `"${item.maker.replace(/"/g, '""')}"`,
+          `"${item.category}"`,
+          `"${item.minBatch}"`,
+          item.price
+        ]);
+
+        const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map((r) => r.join(';'))].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'PharmaLine_Price_List_2026.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+
+      // Мобильное меню
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      burgerBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Валидация формы обратной связи
+      const form = document.getElementById('pharmacyForm');
+      const formSuccess = document.getElementById('formSuccess');
+      const successDetails = document.getElementById('successDetails');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      const pharmacyInput = document.getElementById('pharmacyName');
+      const phoneInput = document.getElementById('phone');
+      const emailInput = document.getElementById('email');
+      const consentInput = document.getElementById('consent');
+
+      const groupPharmacy = document.getElementById('groupPharmacy');
+      const groupPhone = document.getElementById('groupPhone');
+      const groupEmail = document.getElementById('groupEmail');
+      const groupConsent = document.getElementById('groupConsent');
+
+      function setError(group, input, hasError) {
+        group.classList.toggle('has-error', hasError);
+        if (input && input.type !== 'checkbox') {
+          input.classList.toggle('is-invalid', hasError);
+        }
+      }
+
+      function validateForm() {
+        let isValid = true;
+
+        const pharmacyVal = pharmacyInput.value.trim();
+        const pharmacyInvalid = pharmacyVal.length < 2;
+        setError(groupPharmacy, pharmacyInput, pharmacyInvalid);
+        if (pharmacyInvalid) isValid = false;
+
+        const digitsCount = phoneInput.value.replace(/\D/g, '').length;
+        const phoneInvalid = digitsCount < 10;
+        setError(groupPhone, phoneInput, phoneInvalid);
+        if (phoneInvalid) isValid = false;
+
+        const emailVal = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const emailInvalid = !emailRegex.test(emailVal);
+        setError(groupEmail, emailInput, emailInvalid);
+        if (emailInvalid) isValid = false;
+
+        const consentInvalid = !consentInput.checked;
+        setError(groupConsent, consentInput, consentInvalid);
+        if (consentInvalid) isValid = false;
+
+        return isValid;
+      }
+
+      [
+        [groupPharmacy, pharmacyInput],
+        [groupPhone, phoneInput],
+        [groupEmail, emailInput]
+      ].forEach(([group, input]) => {
+        input.addEventListener('input', () => {
+          if (group.classList.contains('has-error')) {
+            setError(group, input, false);
+          }
+        });
+      });
+
+      consentInput.addEventListener('change', () => {
+        if (consentInput.checked) {
+          setError(groupConsent, consentInput, false);
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const orgName = pharmacyInput.value.trim();
+        const email = emailInput.value.trim();
+        const positionsCount = orderMap.size;
+
+        let msg = `Заявка от организации «${orgName}» принята. Менеджер ООО «ФармаЛайн» свяжется с вами в ближайшее рабочее время и отправит прайс-лист на ${email}.`;
+        if (positionsCount > 0) {
+          msg += ` В заявку прикреплено позиций из каталога: ${positionsCount}.`;
+        }
+
+        successDetails.textContent = msg;
+        form.style.display = 'none';
+        formSuccess.classList.add('is-visible');
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        form.reset();
+        orderMap.clear();
+        updateOrderUI();
+        renderCatalog();
+        formSuccess.classList.remove('is-visible');
+        form.style.display = 'block';
+      });
+
+      renderCatalog();
+      updateOrderUI();
+    })();
+  </script>
+</body>
+</html>
